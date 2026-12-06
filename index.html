@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="status-dot"></span> Your daily space</div>
+      <h1 id="page-title">Make room for<br /><em>what matters.</em></h1>
+      <p class="subtitle">A simple place to capture your next step and keep moving forward.</p>
+    </section>
+
+    <section class="todo-card" aria-label="To do list">
+      <form class="task-form" id="task-form">
+        <label class="sr-only" for="task-input">Add a task</label>
+        <input id="task-input" name="task" type="text" maxlength="120" placeholder="What needs doing?" autocomplete="off" required />
+        <button class="add-button" type="submit" aria-label="Add task">+</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-button active" data-filter="all" type="button">All</button>
+          <button class="filter-button" data-filter="active" type="button">Open</button>
+          <button class="filter-button" data-filter="completed" type="button">Done</button>
+        </div>
+        <span class="task-count" id="task-count">0 tasks</span>
+      </div>
+
+      <ul class="task-list" id="task-list" aria-live="polite"></ul>
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon">✦</span>
+        <p id="empty-message">Your list is clear.<br />Add something small to begin.</p>
+      </div>
+
+      <div class="card-footer">
+        <span><span class="keyboard-key">↵</span> to add a task</span>
+        <button class="clear-button" id="clear-completed" type="button">Clear completed</button>
+      </div>
+    </section>
+
+    <p class="tip"><span>✦</span> Small steps become big progress.</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
