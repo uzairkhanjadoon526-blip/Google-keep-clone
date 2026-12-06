@@ -33,9 +33,9 @@ jobs:
         run: npm install
 
       - name: Set up Android SDK
-        uses: crazy-max/ghaction-android-sdk@v3
+        uses: android-actions/setup-android@v4
         with:
-          accept-licenses: true
+          accept-android-sdk-licenses: 'yes'
 
       - name: Create Android project
         run: npx cap add android
