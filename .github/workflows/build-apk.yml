@@ -39,6 +39,7 @@ jobs:
           curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
           python3 -c "import zipfile; zipfile.ZipFile('cmdline-tools.zip').extractall('cmdline-tools')"
           mv cmdline-tools/cmdline-tools cmdline-tools/latest
+          chmod +x "$SDK_ROOT/cmdline-tools/latest/bin/"*
           export PATH="$SDK_ROOT/cmdline-tools/latest/bin:$PATH"
           echo "$SDK_ROOT/cmdline-tools/latest/bin" >> $GITHUB_PATH
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> $GITHUB_ENV
