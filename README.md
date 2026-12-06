@@ -15,7 +15,7 @@ A clean, beginner friendly to do list app built with HTML, CSS, and JavaScript.
 
 ## Run locally
 
-Open `index.html` in a browser. No installation or build step is required.
+Open `www/index.html` in a browser. No installation or build step is required.
 
 ## Build the Android APK
 
