@@ -31,11 +31,6 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm install
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: 'yes'
-
       - name: Create Android project
         run: npx cap add android
 
