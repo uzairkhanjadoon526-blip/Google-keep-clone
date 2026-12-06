@@ -32,18 +32,9 @@ jobs:
         run: npm install
 
       - name: Set up Android SDK
-        env:
-          ANDROID_SDK_ROOT: $HOME/android-sdk
-        run: |
-          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
-          cd "$ANDROID_SDK_ROOT"
-          curl -sL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o cmdline-tools.zip
-          unzip -q cmdline-tools.zip -d cmdline-tools
-          mv cmdline-tools/cmdline-tools cmdline-tools/latest
-          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> $GITHUB_PATH
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
-          yes | sdkmanager --sdk_root="$ANDROID_SDK_ROOT" --licenses >/dev/null 2>&1
-          sdkmanager --sdk_root="$ANDROID_SDK_ROOT" "platform-tools"
+        uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: 'yes'
 
       - name: Create Android project
         run: npx cap add android
