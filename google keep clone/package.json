@@ -1,0 +1,9 @@
+{
+  "name": "google-keep-clone",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Google Keep clone — Feature #1: create text note",
+  "scripts": {
+    "test:feature-1": "node src/features/create-text-note/create-note.test.js"
+  }
+}
